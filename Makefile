@@ -1,5 +1,7 @@
 # Inspired by https://github.com/tilir/teaching/blob/master/problem_lc/makefile.v3.mak
 
+# TODO: Add target for release builds.
+
 ifeq ($(origin CC), default)
 CC = gcc
 endif

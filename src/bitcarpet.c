@@ -5,8 +5,10 @@
 
 #include "bitcarpet.h"
 
-// TODO: Move the function to main.c and a field in bitcarpet_t for a function
-// pointer.
+// TODO: Add option to output carpet to stdout using ASCII like qrencode does.
+
+// TODO: Move the function to main.c and add a field in bitcarpet_t for a
+// function pointer.
 static bool f(unsigned int x, unsigned int y) {
 	return ((y + 1) * (y + 1) * (x + 1) >> 11) & 1;
 }

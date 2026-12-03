@@ -13,6 +13,7 @@ static void fclose_or_exit(FILE *stream) {
 	}
 }
 
+// TODO: Add command line arguments.
 int main(void) {
 	const bool use_color = true;
 	const char *function_name =
@@ -23,15 +24,15 @@ int main(void) {
 	struct bitcarpet_t bc;
 
 	bc.fs = fopen(filename, "w");
+	if (!bc.fs) {
+		perror("fopen");
+		return EXIT_FAILURE;
+	}
 	bc.w = 256;
 	bc.h = 256;
 	bc.dx = 4;
 	bc.dy = 4;
 	bc.is_inverted = false;
-	if (!bc.fs) {
-		perror("fopen");
-		return EXIT_FAILURE;
-	}
 
 	if (use_color) {
 		unsigned char blank[BITCARPET_COLOR_N] = {0x1A, 0x1B, 0x26};
